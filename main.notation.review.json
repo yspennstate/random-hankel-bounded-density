@@ -1,0 +1,122 @@
+{
+ "version": "1.0",
+ "source": "6c268971f8bac1ac187db76792b2f1ef675d507f1969767b35bab1b8fb6d2cd1",
+ "items": {
+  "70:target-row-1@def:H": {
+   "row": 1,
+   "reason": "the linked passage is where this quantity first matters"
+  },
+  "70:target-row-14@def:A": {
+   "row": 14,
+   "reason": "the linked passage is where this quantity first matters"
+  },
+  "70:target-row-22@def:W": {
+   "row": 22,
+   "reason": "the linked passage is where this quantity first matters"
+  },
+  "70:target-row-24@eq:X": {
+   "row": 24,
+   "reason": "the linked passage is where this quantity first matters"
+  },
+  "70:target-row-39@def:xi": {
+   "row": 39,
+   "reason": "the linked passage is where this quantity first matters"
+  },
+  "70:X_{i+j}": {
+   "row": 1,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:n^{-1/2}": {
+   "row": 2,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:e^{-1/2}": {
+   "row": 39,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:\\pi^{-1/2}": {
+   "row": 39,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:\\EE": {
+   "row": 14,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:\\PP": {
+   "row": 14,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:m^{-1/2}": {
+   "row": 6,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:\\RR^n": {
+   "row": 0,
+   "reason": "standard notation or a local variable explained where it occurs"
+  },
+  "70:w_0^T": {
+   "row": 21,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:s_n^2": {
+   "row": 7,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:\\RR^2": {
+   "row": 26,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:P^{-1/2}": {
+   "row": 30,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:P^{1/2}": {
+   "row": 30,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:x^2": {
+   "row": 35,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:p^2": {
+   "row": 0,
+   "reason": "standard notation or a local variable explained where it occurs"
+  },
+  "70:K^{-1}": {
+   "row": 44,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:K_0^{-1}": {
+   "row": 45,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:b^2": {
+   "row": 45,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:n^d": {
+   "row": 47,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:m^d": {
+   "row": 48,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:m^{-d}": {
+   "row": 48,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:N^{-1/2}": {
+   "row": 47,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:s_{n,d}^2": {
+   "row": 48,
+   "reason": "power or instance of the quantity listed in this row"
+  },
+  "70:target-row-18@lem:pieces": {
+   "row": 18,
+   "reason": "transpose appears in the identities of this lemma and the adjoint in the later proof"
+  }
+ }
+}

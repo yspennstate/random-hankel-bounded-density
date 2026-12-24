@@ -1,0 +1,594 @@
+\pdfgentounicode=1
+\input{glyphtounicode}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,booktabs}
+\usepackage{etoolbox}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\pdflinkmargin}{0pt}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\definecolor{midgray}{gray}{0.55}
+\definecolor{lightgray}{gray}{0.82}
+
+\makeatletter
+\patchcmd{\l@section}{1.0em}{0.4em}{}{\errmessage{contents patch failed}}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm{i}}
+\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\Re}{\operatorname{Re}}
+
+\hypersetup{pdftitle={A bounded density for the limit law of random Hankel matrices},pdfauthor={Yitzchak Shmalo}}
+
+\title{A bounded density for the limit law\\of random Hankel matrices}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $H_n=(X_{i+j})_{0\le i,j<n}$ be a random Hankel matrix whose entries are built from independent identically
+distributed real variables of variance one. Bryc, Dembo and Jiang proved that the empirical spectral distribution of
+$n^{-1/2}H_n$ converges almost surely to a law $\gamma_H$ which does not depend on the distribution of the entries. Krishnapur and
+Mallick announced in 2019 that $\gamma_H$ is absolutely continuous. We prove that $\gamma_H$ has a density bounded by
+$e^{-1/2}$. For Gaussian entries the same bound holds for the expected empirical spectral distribution of
+$n^{-1/2}H_n+A$, for every size $n\ge2$ and every deterministic real symmetric matrix $A$. The proof writes the matrix
+as a sum of independent pieces of rank two and averages the resolvent over each piece. A piece is a traceless symmetric
+$2\times2$ matrix with two Gaussian parameters, so it is not a monotone perturbation.
+\end{abstract}
+
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The question}
+
+\phantomsection\label{def:H}Let $X_0,X_1,X_2,\dots$ be independent identically distributed real random variables of
+variance one, and for $n\ge1$ let $H_n$ be the $n\times n$ Hankel matrix with entries $X_{i+j}$, where the row index
+$i$ and the column index $j$ run over $0,\dots,n-1$. Bryc, Dembo and Jiang \cite[Theorem~1.2]{BDJ} proved that, almost
+surely, the empirical spectral distribution of $n^{-1/2}H_n$ converges weakly to a symmetric probability
+measure $\gamma_H$ which does not depend on the distribution of the entries, has unbounded support and is not unimodal.
+They remarked that their theorems fall short of establishing that $\gamma_H$ has a smooth density, and that simulations
+suggest a smooth density with two modes \cite[Remark~1.1]{BDJ}.
+
+\subsection*{Known results}
+
+For symmetric random Toeplitz matrices, Sen and Vir\'ag \cite[Theorem~1]{SV} proved that the limit law is absolutely
+continuous with density at most $8$. They recorded that the corresponding question for Hankel matrices was open \cite{SV}. In a
+conference talk in 2019, reporting joint work with Mallick, Krishnapur announced absolute continuity of the limit laws
+for both Toeplitz and Hankel matrices, with the Hankel case as the new one; the method announced there writes the
+matrix as a sum of independent random matrices of circulant type, and also covers matrices indexed by groups such as
+$\ZZ^d$ \cite{KM}. We know of no written version. Bose and Vishwakarma express $\gamma_H$ as the law of a sum of two
+non-commutative variables with symmetrized Rayleigh distributions, and describe the existence of a density in the
+Hankel case as open \cite[Theorem~4.5 and Remark~4.4]{BV}. The moments of $\gamma_H$ are sums of volumes of solids
+\cite{BDJ}; exact values up to order fourteen are computed in \cite{ShM}. For the Toeplitz limit law a bound of
+$\pi^{-1/2}$ is given in \cite{ShT}.
+
+\subsection*{Results}
+
+We prove that $\gamma_H$ has a density bounded by $e^{-1/2}$, and that for Gaussian entries the same bound holds for
+the matrices of every size. Absolute continuity is the announced result of \cite{KM}; what is added here is the bound,
+with an explicit constant, and its finite size form.
+
+\begin{theorem}\label{thm:limit}
+The measure $\gamma_H$ has a density \phantomsection\label{def:rho}$\rho_H$, and $\rho_H\le e^{-1/2}=0.6065\dots$ almost everywhere.
+\end{theorem}
+
+In words, the limit law has no atoms and no singular part, and an interval of length $|I|$ carries at most
+$e^{-1/2}|I|$ of its mass.
+
+\phantomsection\label{def:cn}For $n\ge2$ put
+\begin{equation}\label{eq:cn}
+m=2n-1,\qquad s_n=\Bigl(\frac{2n-1}{2n}\Bigr)^{1/2},\qquad
+c_n=s_n\Bigl(e^{-1/2}\Bigl(1-\frac1m\Bigr)+\frac{1}{m\sqrt\pi}\Bigr).
+\end{equation}
+Since $\pi^{-1/2}<e^{-1/2}$ and $s_n<1$, we have $c_n\le e^{-1/2}s_n<e^{-1/2}$, and $c_n\to e^{-1/2}$ as
+$n\to\infty$.
+
+\begin{theorem}\label{thm:finite}
+Let the $X_l$ be standard Gaussian, $n\ge2$, \phantomsection\label{def:A}let $A$ be a deterministic real symmetric $n\times n$ matrix and
+$I\subset\RR$ an interval of length $|I|$. Then
+\[
+\EE\,\#\bigl\{\text{eigenvalues of }n^{-1/2}H_n+A\text{ in }I\bigr\}\le c_n\,n\,|I|.
+\]
+\end{theorem}
+
+In the language of random Schr\"odinger operators this is a Wegner estimate, uniform in the deterministic part.
+Applied to the \phantomsection\label{def:uthr}interval $[-u,u]$ it gives a bound for the \phantomsection\label{def:sigma}smallest singular value $\sigma_{\min}$.
+
+\begin{corollary}\label{cor:sing}
+Under the assumptions of \cref{thm:finite}, for every $u\ge0$,
+\[
+\PP\bigl(\sigma_{\min}(n^{-1/2}H_n+A)\le u\bigr)\le 2c_n\,n\,u .
+\]
+\end{corollary}
+
+\subsection*{Method}
+
+Only $X_0,\dots,X_{2n-2}$ appear in $H_n$, and $H_n$ is the leading block of a reverse circulant matrix of size
+$2n-1$. Expanding the entries in the real Fourier basis writes $n^{-1/2}H_n$ as a sum of $n-1$ independent pieces
+$W_kY_kW_k^{T}$ and one piece of rank one, where
+\phantomsection\label{def:Yk}
+\[
+Y_k=\begin{pmatrix}u_k&v_k\\ v_k&-u_k\end{pmatrix}
+\]
+has independent centred Gaussian parameters. The use of a circulant embedding together with spectral averaging goes
+back, for Toeplitz matrices, to \cite{SV}. For Hankel matrices the two-dimensional piece has eigenvalues
+$\pm(u_k^2+v_k^2)^{1/2}$ and is indefinite, so the resolvent cannot be averaged over one of its parameters as a
+monotone family. \Cref{lem:average} averages over both parameters at once: it adds an auxiliary monotone direction,
+chosen from the imaginary part of the compressed resolvent, and reduces the estimate to the maximum of the density of a
+planar Gaussian radius (\cref{lem:radius}). The symbols are listed in the \hyperref[sec:notation]{table of notation}
+at the end.
+
+\section{Fourier pieces}\label{sec:pieces}
+
+In this section and the next two the entries are standard Gaussian and $n\ge2$. \phantomsection\label{def:fourier}Put
+$q=2\pi/m$. For $l=0,\dots,m-1$ write
+\begin{equation}\label{eq:X}
+X_l=\frac{g_0}{\sqrt m}+\Bigl(\frac2m\Bigr)^{1/2}\sum_{k=1}^{n-1}\bigl(a_k\cos(qkl)+b_k\sin(qkl)\bigr).
+\end{equation}
+The vectors $(m^{-1/2})_{l}$, $((2/m)^{1/2}\cos qkl)_l$ and $((2/m)^{1/2}\sin qkl)_l$ form an orthonormal basis of
+$\RR^m$, so $g_0,a_1,b_1,\dots,a_{n-1},b_{n-1}$ are independent standard Gaussian variables.
+\phantomsection\label{def:W}Let $W_k$ be the $n\times2$ matrix with rows $(2/m)^{1/2}(\cos qki,\sin qki)$, where
+$i=0,\dots,n-1$, and let $w_0\in\RR^n$ be the vector with all coordinates $m^{-1/2}$. Let $I_n$ be the identity
+matrix and set
+\begin{equation}\label{eq:t}
+t_n=\Bigl(\frac{2n-1}{n}\Bigr)^{1/2},\qquad u_k=s_na_k,\quad v_k=s_nb_k,\quad y_0=t_ng_0 .
+\end{equation}
+
+\begin{lemma}\label{lem:pieces}
+Each $W_k$ has rank two, and
+\begin{align}
+\sum_{k=1}^{n-1}W_kW_k^{T}+w_0w_0^{T}&=I_n, \label{eq:frame}\\
+n^{-1/2}H_n&=\sum_{k=1}^{n-1}W_kY_kW_k^{T}+y_0\,w_0w_0^{T}. \label{eq:dec}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The first two rows of $W_k$ are multiples of $(1,0)$ and $(\cos qk,\sin qk)$, and $0<qk<\pi$, so they are linearly
+independent. For \eqref{eq:frame}, the $(i,j)$ entry of the left side is
+\[
+\frac1m+\frac2m\sum_{k=1}^{n-1}\cos qk(i-j)=\frac1m\sum_{k=0}^{m-1}e^{\ii qk(i-j)},
+\]
+which is $1$ if $i=j$ and $0$ otherwise because $|i-j|<m$. For \eqref{eq:dec}, the addition formulas show that the
+$(i,j)$ entry of $W_kY_kW_k^{T}$ equals $(2/m)\bigl(u_k\cos qk(i+j)+v_k\sin qk(i+j)\bigr)$, and that of
+$y_0w_0w_0^{T}$ equals $y_0/m$. Since $0\le i+j\le 2n-2=m-1$, the expansion \eqref{eq:X} applies with $l=i+j$, and the
+choice \eqref{eq:t} of $s_n$ and $t_n$ gives $n^{-1/2}X_{i+j}$.
+\end{proof}
+
+The variables $u_k,v_k$ have variance $s_n^2$ and $y_0$ has variance $t_n^2$. The columns of different $W_k$ are not
+orthogonal in $\RR^n$; only the sum rule \eqref{eq:frame} is used.
+
+\section{Averaging one piece}\label{sec:average}
+
+\subsection{A planar Gaussian radius}
+
+The constant $e^{-1/2}$ comes from the following bound, which is uniform in the shift of a Gaussian vector in the plane.
+
+\begin{lemma}\label{lem:radius}
+\phantomsection\label{def:xi}Let $\xi$ be a standard Gaussian vector in $\RR^2$ and $h\in\RR^2$. The density of $|\xi+h|$ is at most $e^{-1/2}$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:fk}Put $\kappa=|h|^2/2$. In polar coordinates the density of $|\xi+h|$ at $r>0$ is
+\[
+r\,e^{-(r^2+|h|^2)/2}\,\frac1{2\pi}\int_0^{2\pi}e^{r|h|\cos\theta}\,d\theta .
+\]
+Expanding the integral in powers of $r|h|$ shows that this equals
+\[
+e^{-\kappa}\sum_{k\ge0}\frac{\kappa^k}{k!}\,f_k(r),\qquad f_k(r)=\frac{r^{2k+1}e^{-r^2/2}}{2^k\,k!}.
+\]
+This is a convex combination of the $f_k$, so it suffices to bound each of them. The maximum $\ell_k$ of $f_k$ is
+attained at $r^2=2k+1$. \phantomsection\label{def:psi}With $y=k+\tfrac12$ one computes
+\[
+\log\frac{\ell_{k+1}}{\ell_k}=\psi(y),\qquad \psi(y)=y\log\Bigl(1+\frac1y\Bigr)-1+\log\frac{y+1}{y+1/2}.
+\]
+Here $\psi'(y)=\log(1+1/y)-1/(y+\tfrac12)$, which is nonnegative because $\log(1+1/y)=\int_y^{y+1}dt/t$ and $1/t$ is
+convex. As $\psi(y)\to0$ when $y\to\infty$, it follows that $\psi\le0$. Hence $\ell_k\le\ell_0=e^{-1/2}$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\textwidth,height=5cm,xmin=0,xmax=5,ymin=0,ymax=0.7,xlabel={$r$},ylabel={$f_k(r)$},
+  axis lines=left,tick label style={font=\footnotesize},label style={font=\footnotesize}]
+\addplot[black,thick] table[x=r,y=a] {fig_modes.dat};
+\addplot[black,dashed] table[x=r,y=b] {fig_modes.dat};
+\addplot[midgray,thick] table[x=r,y=c] {fig_modes.dat};
+\addplot[midgray,dashed] table[x=r,y=d] {fig_modes.dat};
+\addplot[black,dotted] table[x=r,y=e] {fig_modes.dat};
+\addplot[black,domain=0:5,samples=2,densely dash dot] {0.606531};
+\end{axis}
+\end{tikzpicture}
+\caption{The functions $f_0,\dots,f_4$ of the proof of \cref{lem:radius}, from left to right. The horizontal line is
+$e^{-1/2}$. The maxima decrease in $k$, as the proof shows.}\label{fig:modes}
+\end{figure}
+
+\subsection{The averaging lemma}
+
+\phantomsection\label{def:M}Let $M$ be a complex symmetric $2\times2$ matrix whose imaginary part is negative
+definite, and write $M=S-\ii P$ with $S$ and $P$ real symmetric and $P$ positive definite. Let $u,v$ be independent
+$\cN(0,s^2)$ variables, $s>0$, and $Y=\bigl(\begin{smallmatrix}u&v\\v&-u\end{smallmatrix}\bigr)$. The matrix $M+Y$ is
+invertible, and we put $F(Y)=\Im\tr(M+Y)^{-1}$.
+
+\begin{lemma}\label{lem:average}
+$0\le \EE F(Y)\le \pi e^{-1/2}/s$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:eigen}Let $\theta_1,\theta_2$ be the eigenvalues of $P^{-1/2}(S+Y)P^{-1/2}$ and
+$\varphi_1,\varphi_2$ corresponding orthonormal eigenvectors. Since
+$M+Y=P^{1/2}\bigl(P^{-1/2}(S+Y)P^{-1/2}-\ii\bigr)P^{1/2}$,
+\begin{equation}\label{eq:F}
+F(Y)=\sum_{j=1,2}\frac{|P^{-1/2}\varphi_j|^2}{1+\theta_j^2}.
+\end{equation}
+In particular $F\ge0$. \phantomsection\label{def:Z}For real $x$ let $Z_x=S+xP+Y$, and for $\varepsilon>0$ let
+$N_\varepsilon(x)$ be the number of eigenvalues of $Z_x$ in $(-\varepsilon,\varepsilon)$. Let $\lambda_{\min}(P)>0$ be
+the smallest eigenvalue of $P$. By Weyl's inequalities each of the two ordered eigenvalues of $Z_x$ increases strictly
+with $x$, with difference quotients at least $\lambda_{\min}(P)$. Each therefore vanishes at exactly one point, and by
+Sylvester's law of inertia applied to $Z_x=P^{1/2}(P^{-1/2}(S+Y)P^{-1/2}+x)P^{1/2}$ the two points are $-\theta_1$ and
+$-\theta_2$.
+
+The matrix $P^{-1/2}(S+Y)P^{-1/2}$ is a \phantomsection\label{def:theta}multiple $\theta$ of the identity only if $S+Y=\theta P$. Taking traces gives
+$\theta=\tr S/\tr P$, so this happens for one value of $Y$ at most, a null event. Otherwise the eigenvalue of $Z_x$
+vanishing at $x=-\theta_j$ is simple, with \phantomsection\label{def:ej}unit eigenvector $e_j=P^{-1/2}\varphi_j/|P^{-1/2}\varphi_j|$, and its
+derivative there is $e_j^{T}Pe_j=|P^{-1/2}\varphi_j|^{-2}$. Comparing with \eqref{eq:F} we obtain
+\begin{equation}\label{eq:limit}
+F(Y)=\lim_{\varepsilon\downarrow0}\frac1{2\varepsilon}\int_{\RR}\frac{N_\varepsilon(x)}{1+x^2}\,dx .
+\end{equation}
+Each eigenvalue lies in $(-\varepsilon,\varepsilon)$ for a set of $x$ of length at most
+$2\varepsilon/\lambda_{\min}(P)$, so the expression under the limit is at most $2/\lambda_{\min}(P)$ for all
+$\varepsilon$ and $Y$. By dominated convergence and Fubini's theorem it is enough to show that
+\begin{equation}\label{eq:N}
+\EE N_\varepsilon(x)\le 2\varepsilon\,e^{-1/2}/s\qquad(x\in\RR),
+\end{equation}
+since $\int_\RR dx/(1+x^2)=\pi$.
+
+To prove \eqref{eq:N}, fix $x$ and \phantomsection\label{def:T}write $S+xP=\tau I_2+T$ with $\tau$ real and
+$T=\bigl(\begin{smallmatrix}\alpha&\beta\\\beta&-\alpha\end{smallmatrix}\bigr)$, so that $Z_x=\tau I_2+T+Y$.
+\phantomsection\label{def:R}The eigenvalues of $Z_x$ are $\tau\pm R$, where $R=|(\alpha+u,\beta+v)|$. Hence
+\[
+\EE N_\varepsilon(x)=\PP\bigl(R\in(\tau-\varepsilon,\tau+\varepsilon)\bigr)
++\PP\bigl(R\in(-\tau-\varepsilon,-\tau+\varepsilon)\bigr).
+\]
+The second interval is the mirror image of the first. Since $R\ge0$, only the parts in $[0,\infty)$ matter, and their
+lengths add up to exactly $2\varepsilon$: the part of the second interval in $[0,\infty)$ reflects onto the part of the
+first interval in $(-\infty,0]$. The variable $R$ has the law of $s|\xi+h|$ with $h=(\alpha,\beta)/s$, so its density
+is at most $e^{-1/2}/s$ by \cref{lem:radius}. This gives \eqref{eq:N}.
+\end{proof}
+
+\Cref{fig:cross} shows the two eigenvalue branches behind \eqref{eq:limit}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\textwidth,height=5.4cm,xmin=-3,xmax=2,ymin=-3,ymax=3,xlabel={$x$},
+  ylabel={eigenvalues of $Z_x$},tick label style={font=\footnotesize},label style={font=\footnotesize}]
+\addplot[draw=none,fill=lightgray] coordinates {(-3,-0.25) (2,-0.25) (2,0.25) (-3,0.25)} \closedcycle;
+\addplot[black,thick] table[x=x,y=low] {fig_cross.dat};
+\addplot[black,thick,dashed] table[x=x,y=high] {fig_cross.dat};
+\addplot[black,domain=-3:2,samples=2,thin] {0};
+\end{axis}
+\end{tikzpicture}
+\caption{The two ordered eigenvalues of $Z_x$ for one choice of $S$, $P$ and $Y$. The shaded strip is
+$(-\varepsilon,\varepsilon)$. Each branch is increasing and meets $0$ once; the time it spends in the strip, divided by
+$2\varepsilon$, tends to the reciprocal of its slope there.}\label{fig:cross}
+\end{figure}
+
+\begin{remark}\label{rem:sharp}
+The constant in \cref{lem:average} cannot be lowered. Take $M=(s-\ii p)I_2$ with $p>0$. Then $F(Y)$ is the sum of
+$p/((s+r)^2+p^2)$ and $p/((s-r)^2+p^2)$ with $r=(u^2+v^2)^{1/2}$. As $p\downarrow0$ the expectation of the first term
+tends to $0$, and that of the second tends to $\pi$ times the density of $r$ at $s$, which is $e^{-1/2}/s$.
+\end{remark}
+
+\section{Proof of the theorems}\label{sec:proofs}
+
+The bound for matrices of finite size comes first. The bound for the limit law then follows by a passage to the limit.
+
+\begin{proof}[Proof of \cref{thm:finite}]
+\phantomsection\label{def:G}Let $\Im z>0$ and $G=(n^{-1/2}H_n+A-z)^{-1}$. By \eqref{eq:frame},
+\begin{equation}\label{eq:trace}
+\tr G=\sum_{k=1}^{n-1}\tr\bigl(W_k^{T}GW_k\bigr)+w_0^{T}Gw_0 .
+\end{equation}
+Fix $k$ and condition on all variables except $(u_k,v_k)$. \phantomsection\label{def:Q}Write
+$n^{-1/2}H_n+A=B+W_kY_kW_k^{T}$, where $B$ is real symmetric and independent of $Y_k$, and let $Q=(B-z)^{-1}$ and
+$K=W_k^{T}QW_k$. The resolvent identity $G=Q-QW_kY_kW_k^{T}G$ gives $W_k^{T}GW_k=K-KY_kW_k^{T}GW_k$, hence
+\[
+W_k^{T}GW_k=(I_2+KY_k)^{-1}K=(K^{-1}+Y_k)^{-1}.
+\]
+Here $K$ is complex symmetric, and $\Im K=(\Im z)\,W_k^{T}Q^{*}QW_k$ is positive definite because $W_k$ has rank two.
+Consequently $M=K^{-1}$ exists, is complex symmetric and has negative definite imaginary part.
+\Cref{lem:average} with $s=s_n$ shows that $\EE\,\Im\tr(W_k^{T}GW_k)\le\pi e^{-1/2}/s_n$.
+
+For the last term of \eqref{eq:trace} condition on everything except $y_0$, write
+$n^{-1/2}H_n+A=B_0+y_0w_0w_0^{T}$ and \phantomsection\label{def:K0}put $K_0=w_0^{T}(B_0-z)^{-1}w_0$, which has positive imaginary part. The same
+identity gives $w_0^{T}Gw_0=(K_0^{-1}+y_0)^{-1}$. Writing $K_0^{-1}=a-\ii b$ with $b>0$, the imaginary part is
+$b/((y_0+a)^2+b^2)$. It integrates to $\pi$ in $y_0$, so its expectation is at most $\pi$ times the maximum
+$1/(\sqrt{2\pi}\,t_n)$ of the density of $y_0$.
+
+Adding the $n$ terms and dividing by $n$,
+\[
+\frac1n\,\EE\,\Im\tr G\le\pi\Bigl(\frac{n-1}{n}\frac{e^{-1/2}}{s_n}+\frac{1}{\sqrt{2\pi}\,n\,t_n}\Bigr).
+\]
+Since $(n-1)/n=s_n^2(1-1/m)$ and $1/(\sqrt{2\pi}\,n\,t_n)=s_n/(m\sqrt\pi)$, the right side is $\pi c_n$.
+\phantomsection\label{def:nu}Let $\nu_n$ be the expected empirical spectral distribution of $n^{-1/2}H_n+A$. We have
+shown that the imaginary part of its Stieltjes transform is at most $\pi c_n$ everywhere in the upper half plane. By
+Stieltjes inversion, $\nu_n$ has a density bounded by $c_n$, which is the claim.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:sing}]
+The matrix is symmetric, so $\sigma_{\min}\le u$ means that it has an eigenvalue in $[-u,u]$. By Markov's inequality
+and \cref{thm:finite} this has probability at most $2c_n n u$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:limit}]
+By \cite[Theorem~1.2]{BDJ} the limit $\gamma_H$ is the same for all entry distributions of variance one, so we may take
+Gaussian entries and $A=0$. The empirical spectral distributions converge weakly to $\gamma_H$ almost surely, hence so
+do their expectations $\nu_n$. For every open interval $I$,
+\[
+\gamma_H(I)\le\liminf_{n\to\infty}\nu_n(I)\le\liminf_{n\to\infty}c_n|I|=e^{-1/2}|I|.
+\]
+By outer regularity the same inequality then holds for every Borel set.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\textwidth,height=5.4cm,xmin=-3.5,xmax=3.5,ymin=0,ymax=0.68,xlabel={eigenvalue},
+  ylabel={density},tick label style={font=\footnotesize},label style={font=\footnotesize}]
+\addplot[const plot,draw=black,fill=lightgray] table[x=x,y=density] {fig_hist.dat} \closedcycle;
+\addplot[black,thick,dashed,domain=-3.5:3.5,samples=2] {0.606531};
+\end{axis}
+\end{tikzpicture}
+\caption{Simulation, not a proof. Histogram of the eigenvalues of sixteen independent samples of $n^{-1/2}H_n$ with
+standard Gaussian entries and $n=400$. The dashed line is the proved bound $e^{-1/2}$ of
+\cref{thm:limit}.}\label{fig:hist}
+\end{figure}
+
+The histogram in \cref{fig:hist} stays well below the bound and has two maxima with a dip at the origin, in agreement
+with the simulations described in \cite[Remark~1.1]{BDJ}.
+
+\section{Matrices with several levels}\label{sec:levels}
+
+The argument does not use that the index is a single integer. \phantomsection\label{def:levels}Let $d\ge1$, $N=n^d$,
+and let $H_{n,d}$ be the $N\times N$ matrix with entries $X_{i+j}$, where $i,j\in\{0,\dots,n-1\}^d$ and the $X_l$,
+$l\in\{0,\dots,2n-2\}^d$, are independent standard Gaussian variables. Put
+\[
+s_{n,d}=\Bigl(\frac{m^d}{2n^d}\Bigr)^{1/2},\qquad
+c_{n,d}=s_{n,d}\Bigl(e^{-1/2}\bigl(1-m^{-d}\bigr)+\frac{m^{-d}}{\sqrt\pi}\Bigr).
+\]
+
+\begin{theorem}\label{thm:levels}
+For $n\ge2$, every deterministic real symmetric $N\times N$ matrix $A$ and every interval $I$,
+\[
+\EE\,\#\bigl\{\text{eigenvalues of }N^{-1/2}H_{n,d}+A\text{ in }I\bigr\}\le c_{n,d}\,N\,|I|,
+\]
+and $c_{n,d}\le 2^{(d-1)/2}e^{-1/2}$.
+\end{theorem}
+
+\begin{proof}
+\phantomsection\label{def:Lambda}Choose a set $\Lambda$ containing one element of each pair $\{k,-k\}$ of nonzero elements of $(\ZZ/m\ZZ)^d$. It has
+$(m^d-1)/2$ elements. Expand the $X_l$ in the real Fourier basis of the group $(\ZZ/m\ZZ)^d$, whose characters have
+phases $q\,k\cdot l$, and let $W_k$ have rows $(2/m^d)^{1/2}(\cos q\,k\cdot i,\sin q\,k\cdot i)$ and $w_0$ all
+coordinates $m^{-d/2}$. Since each coordinate of $i-j$ has modulus less than $m$, the identities of \cref{lem:pieces}
+hold, with sums over $k\in\Lambda$, with $u_k,v_k$ of standard deviation $s_{n,d}$ and $y_0$ of standard deviation
+$\sqrt2\,s_{n,d}$. Each $W_k$ has rank two: if the $r$th coordinate of $k$ is nonzero, compare the rows of $i=0$ and
+of the $r$th unit vector. The proof of \cref{thm:finite} gives
+\[
+\frac1N\,\EE\,\Im\tr G\le\frac{\pi}{N}\Bigl(\frac{m^d-1}{2}\,\frac{e^{-1/2}}{s_{n,d}}
++\frac{1}{2\sqrt\pi\,s_{n,d}}\Bigr),
+\]
+where $G$ is the resolvent of $N^{-1/2}H_{n,d}+A$. As $N=m^d/(2s_{n,d}^2)$, the right side equals $\pi c_{n,d}$.
+Finally $\pi^{-1/2}<e^{-1/2}$ and $s_{n,d}^2\le 2^{d-1}$ because $m<2n$.
+\end{proof}
+
+\Cref{thm:levels} is about finite matrices; we do not discuss the existence of a limit law for $d\ge2$.
+
+\section{Open problems}\label{sec:open}
+
+\textbf{1. The best bound.} \Cref{thm:limit} gives $\sup\rho_H\le e^{-1/2}\approx0.607$. In the other direction,
+$\gamma_H$ has second moment one \cite{BDJ}, and \phantomsection\label{def:bopen}among the densities bounded by $b$ the
+second moment is smallest for the uniform density on $[-1/(2b),1/(2b)]$, where it equals $1/(12b^2)$. Hence the
+essential supremum of $\rho_H$ is at least $1/(2\sqrt3)\approx0.289$. What is its value? The proof bounds each piece
+separately and adds the bounds, and by \cref{rem:sharp} the constant for one piece is optimal. An improvement has to
+show that the compressed resolvents $M$ of different pieces cannot all be close to the extremal matrix.
+
+\textbf{2. Regularity and shape.} Is $\rho_H$ continuous, or smooth? Is it bimodal \cite[Remark~1.1]{BDJ}? The proof
+bounds the imaginary part of a Stieltjes transform from above and gives no comparison between its values at two
+points, which a modulus of continuity would need.
+
+\textbf{3. The origin.} \Cref{fig:hist} shows a dip at $0$. Does $\rho_H$ have a continuous version with $\rho_H(0)>0$,
+and what is that value? \Cref{lem:average} has no useful lower bound, since $\EE F(Y)$ is small when $P$ is large, so a
+lower bound needs control of the compressed resolvent $M$ itself.
+
+\textbf{4. Other entries.} \phantomsection\label{def:Copen}Does a bound $Cn|I|$, with $C$ independent of $n$ and $A$, hold in \cref{thm:finite} for all
+entry distributions with a bounded density? For Gaussian entries the Fourier coefficients in \eqref{eq:X} are
+independent. For other laws they are only uncorrelated, and one cannot average over one pair $(u_k,v_k)$ while the
+others are held fixed.
+
+\textbf{5. Several levels.} Can the factor $2^{(d-1)/2}$ in \cref{thm:levels} be removed? The embedding uses
+$(2n-1)^d$ sites for a matrix of size $n^d$, so the ranks of the pieces add up to about $2^d$ times the size of the
+matrix, and the proof does not use the overlap between their ranges.
+
+\section*{Code and data availability}
+\addcontentsline{toc}{section}{Code and data availability}
+No observational data were used. The data of \cref{fig:modes,fig:cross,fig:hist} are computed by the Python script \texttt{fig.py} (NumPy,
+fixed random seed). The script, the source files and the compiled paper are at
+\url{https://github.com/yspennstate/random-hankel-bounded-density}.
+
+\begin{flushleft}
+The public description of Math Brain:\\
+\url{https://github.com/yspennstate/math-brain-public}\\
+The Math Brain research atlas:\\
+\url{https://yspennstate.github.io/math-brain/}
+\end{flushleft}
+
+\section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
+This work was done with AI agents, Claude (Anthropic), with access to Math Brain~\cite{MathBrainRepo}, a research
+memory that Claude and Codex (OpenAI) agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+\addcontentsline{toc}{section}{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+\addcontentsline{toc}{section}{Declaration of competing interest}
+The author has a management role and holds equity in Convex Nexus Capital, which is included in the funding declaration
+above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+\addcontentsline{toc}{section}{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on problems in mathematics and mathematical physics. The
+author chose the area, set the goals and directed the agents.
+
+The question is that of Bryc, Dembo and Jiang \cite{BDJ}, and Sen and Vir\'ag \cite{SV} recorded that the Hankel case
+was open. Absolute continuity of $\gamma_H$ and a decomposition into independent matrices of circulant type were
+announced by Krishnapur and Mallick \cite{KM}. The route through a circulant embedding and spectral averaging follows
+Sen and Vir\'ag \cite{SV}, and a Poisson integral over two-dimensional Fourier pieces is used for Toeplitz matrices in
+\cite{ShT}.
+
+AI agents running Claude models (Anthropic), mainly Claude Sonnet 5.6, developed the statements and proofs, checked them, compiled the references and wrote the text. One agent developed the
+statements and proofs, a second checked the proofs in a separate reading, and a third compiled the references,
+compared the cited statements with the sources, wrote the script and the text, and produced the figures. The simulation
+of \cref{fig:hist} is an illustration and no proof relies on it. The steps that are new here
+are \cref{lem:average} and the bounds of \cref{thm:limit,thm:finite,thm:levels}. No proof assistant was used. The author takes full responsibility for the mathematical claims, the
+citations and any remaining errors.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+
+{\footnotesize
+\begin{thebibliography}{MB2}
+\setlength{\itemsep}{1pt}
+\raggedright
+\bibitem[BDJ]{BDJ} W.~Bryc, A.~Dembo and T.~Jiang, Spectral measure of large random Hankel, Markov and Toeplitz
+matrices, \emph{Ann. Probab.} \textbf{34} (2006), 1--38. \url{https://arxiv.org/abs/math/0307330}
+
+\bibitem[BV]{BV} A.~Bose and P.~Vishwakarma, Revisiting Toeplitz and Hankel random matrices via $*$-convergence of
+circulant-type matrices, preprint, 2026. \url{https://arxiv.org/abs/2605.16160}
+
+\bibitem[KM]{KM} M.~Krishnapur, Absolute continuity of limiting spectral distributions of Toeplitz and Hankel random
+matrices (joint work with A.~Mallick), abstract of a talk at ICTS-AAP, August 2019.
+\url{https://www.tifr.res.in/piyush.srivastava/aap-2019/days/08/mkrishnapur-res-1/}
+
+\bibitem[SV]{SV} A.~Sen and B.~Vir\'ag, Absolute continuity of the limiting eigenvalue distribution of the random
+Toeplitz matrix, \emph{Electron. Commun. Probab.} \textbf{16} (2011), 706--711.
+\url{https://arxiv.org/abs/1109.6463}
+
+\bibitem[ShM]{ShM} Y.~Shmalo, Exact higher moments of the limiting spectral distributions of random Toeplitz and Hankel
+matrices, preprint, 2026. \url{https://zenodo.org/records/23329816}
+
+\bibitem[ShT]{ShT} Y.~Shmalo, An improved spectral averaging bound for the random Toeplitz limit law, preprint, 2026.
+\url{https://zenodo.org/records/23329800}
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239},
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\addcontentsline{toc}{section}{Table of notation}
+{\small\setlength{\LTpre}{2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$H_n$; $X_0$, $X_l$ & random Hankel matrix $(X_{i+j})$; its independent entries of variance one & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:H]{page~\pageref*{def:H}}\\
+$n$; $i,j$ & size of the matrix; row and column indices $0,\dots,n-1$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:H]{page~\pageref*{def:H}}\\
+$\gamma_H$ & limit law of the eigenvalues of $n^{-1/2}H_n$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:H]{page~\pageref*{def:H}}\\
+$\rho_H$ & density of $\gamma_H$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:rho]{page~\pageref*{def:rho}}\\
+$c_n$ & density bound at size $n$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:cn]{page~\pageref*{def:cn}}\\
+$m$ & $2n-1$, the size of the circulant embedding & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:cn]{page~\pageref*{def:cn}}\\
+$s_n$ & standard deviation of $u_k$ and $v_k$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:cn]{page~\pageref*{def:cn}}\\
+$A$ & deterministic real symmetric matrix added to $n^{-1/2}H_n$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:A]{page~\pageref*{def:A}}\\
+$I$, $|I|$ & interval and its length & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:A]{page~\pageref*{def:A}}\\
+$\#$ & number of elements of a set & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:A]{page~\pageref*{def:A}}\\
+$\RR$ & the real numbers & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:A]{page~\pageref*{def:A}}\\
+$\sigma_{\min}$ & smallest singular value & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:sigma]{page~\pageref*{def:sigma}}\\
+$u$ (\cref{cor:sing}) & threshold for the smallest singular value & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:uthr]{page~\pageref*{def:uthr}}\\
+$\mathbb E$, $\mathbb P$ & expectation and probability & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:A]{page~\pageref*{def:A}}\\
+$Y_k$ & traceless symmetric $2\times2$ matrix of the $k$th piece & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:Yk]{page~\pageref*{def:Yk}}\\
+$u_k,v_k$ & the two Gaussian parameters of $Y_k$ & \hyperref[sec:pieces]{Section~\ref*{sec:pieces}} & \hyperref[eq:t]{page~\pageref*{eq:t}}\\
+$W_k$ & $n\times2$ matrix of the $k$th cosine and sine vectors & \hyperref[sec:pieces]{Section~\ref*{sec:pieces}} & \hyperref[def:W]{page~\pageref*{def:W}}\\
+$W_k^{T}$, $Q^{*}$ & transpose and conjugate transpose & \hyperref[sec:pieces]{Section~\ref*{sec:pieces}} & \hyperref[lem:pieces]{page~\pageref*{lem:pieces}}\\
+$q$; $k$, $l$ & $2\pi/m$; frequency index and entry index & \hyperref[sec:pieces]{Section~\ref*{sec:pieces}} & \hyperref[def:fourier]{page~\pageref*{def:fourier}}\\
+$g_0,a_k,b_k$ & standard Gaussian Fourier coefficients of the entries & \hyperref[sec:pieces]{Section~\ref*{sec:pieces}} & \hyperref[eq:X]{page~\pageref*{eq:X}}\\
+$w_0$, $y_0$ & constant vector and the variable of the rank one piece & \hyperref[sec:pieces]{Section~\ref*{sec:pieces}} & \hyperref[def:W]{page~\pageref*{def:W}}\par\vspace{2pt}\hyperref[eq:t]{page~\pageref*{eq:t}}\\
+$I_n$, $I_2$, $I_N$ & identity matrices & \hyperref[sec:pieces]{Section~\ref*{sec:pieces}} & \hyperref[def:W]{page~\pageref*{def:W}}\\
+$t_n$ & standard deviation of $y_0$ & \hyperref[sec:pieces]{Section~\ref*{sec:pieces}} & \hyperref[eq:t]{page~\pageref*{eq:t}}\\
+$\ii$, $\tr$, $\Re$, $\Im$ & imaginary unit, trace, real and imaginary part & \hyperref[sec:pieces]{Section~\ref*{sec:pieces}} & \hyperref[eq:X]{page~\pageref*{eq:X}}\\
+$\cN(0,s^2)$ & centred Gaussian law of variance $s^2$ & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:M]{page~\pageref*{def:M}}\\
+$\xi$, $h$ & standard Gaussian vector and fixed vector in $\mathbb R^2$; $|h|$ is the length of $h$ & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:xi]{page~\pageref*{def:xi}}\\
+$r$, $\theta$ (\cref{lem:radius}) & polar radius and polar angle & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:fk]{page~\pageref*{def:fk}}\\
+$\kappa$, $f_k$, $\ell_k$ & $|h|^2/2$; $k$th function of the mixture, $k\ge0$; its maximum & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:fk]{page~\pageref*{def:fk}}\\
+$y$, $\psi(y)$; $t$ & $k+\frac12$; logarithm of the ratio $\ell_{k+1}/\ell_k$; variable of integration & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:psi]{page~\pageref*{def:psi}}\\
+$M$, $S$, $P$ & complex symmetric $2\times2$ matrix $M=S-\ii P$ & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:M]{page~\pageref*{def:M}}\\
+$u,v$, $s$, $Y$ & Gaussian parameters, their standard deviation, and the traceless matrix they form & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:M]{page~\pageref*{def:M}}\\
+$F(Y)$ & imaginary part of the trace of the inverse, $\Im\tr(M+Y)^{-1}$ & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:M]{page~\pageref*{def:M}}\\
+$\theta_j$, $\theta_1$, $\theta_2$, $\varphi_j$ & eigenvalues and eigenvectors of $P^{-1/2}(S+Y)P^{-1/2}$ & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:eigen]{page~\pageref*{def:eigen}}\\
+$\theta$ & scalar in the exceptional case $S+Y=\theta P$ & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:theta]{page~\pageref*{def:theta}}\\
+$x$, $Z_x$ & auxiliary variable and the matrix $S+xP+Y$ & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:Z]{page~\pageref*{def:Z}}\\
+$\varepsilon$, $N_\varepsilon(x)$ & half width of a window at $0$; number of eigenvalues of $Z_x$ in it & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:Z]{page~\pageref*{def:Z}}\\
+$\lambda_{\min}(P)$ & smallest eigenvalue of $P$ & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:Z]{page~\pageref*{def:Z}}\\
+$e_j$ & unit null vector of $Z_x$ at $x=-\theta_j$ & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:ej]{page~\pageref*{def:ej}}\\
+$e$, $\pi$ & the constants $2.718\dots$ and $3.141\dots$ & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:xi]{page~\pageref*{def:xi}}\\
+$\tau$, $T$; $\alpha,\beta$ & scalar and traceless parts of $S+xP$; entries of $T$ & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:T]{page~\pageref*{def:T}}\\
+$R$ & radius of the shifted Gaussian pair, $|(\alpha+u,\beta+v)|$ & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[def:R]{page~\pageref*{def:R}}\\
+$p$, $r$ (\cref{rem:sharp}) & positive parameter; the radius $(u^2+v^2)^{1/2}$ & \hyperref[sec:average]{Section~\ref*{sec:average}} & \hyperref[rem:sharp]{page~\pageref*{rem:sharp}}\\
+$z$, $G$ & spectral parameter and resolvent & \hyperref[sec:proofs]{Section~\ref*{sec:proofs}} & \hyperref[def:G]{page~\pageref*{def:G}}\\
+$B$, $Q$, $K$ & matrix without the $k$th piece, its resolvent, and $W_k^{T}QW_k$ & \hyperref[sec:proofs]{Section~\ref*{sec:proofs}} & \hyperref[def:Q]{page~\pageref*{def:Q}}\\
+$B_0$, $K_0$; $a,b$ & the same for the rank one piece; real and minus imaginary part of $K_0^{-1}$ & \hyperref[sec:proofs]{Section~\ref*{sec:proofs}} & \hyperref[def:K0]{page~\pageref*{def:K0}}\\
+$\nu_n$ & expected empirical spectral distribution of $n^{-1/2}H_n+A$ & \hyperref[sec:proofs]{Section~\ref*{sec:proofs}} & \hyperref[def:nu]{page~\pageref*{def:nu}}\\
+$d$, $N$, $H_{n,d}$ & number of levels, $n^d$, and the matrix with $d$ levels & \hyperref[sec:levels]{Section~\ref*{sec:levels}} & \hyperref[def:levels]{page~\pageref*{def:levels}}\\
+$s_{n,d}$, $c_{n,d}$ & standard deviation and density bound with $d$ levels & \hyperref[sec:levels]{Section~\ref*{sec:levels}} & \hyperref[def:levels]{page~\pageref*{def:levels}}\\
+$\ZZ$ & the integers & \hyperref[sec:levels]{Section~\ref*{sec:levels}} & \hyperref[def:Lambda]{page~\pageref*{def:Lambda}}\\
+$\Lambda$, $r$ & one frequency from each pair $\pm k$; a coordinate & \hyperref[sec:levels]{Section~\ref*{sec:levels}} & \hyperref[def:Lambda]{page~\pageref*{def:Lambda}}\\
+$b$ (\Cref{sec:open}) & a bound for a density & \hyperref[sec:open]{Section~\ref*{sec:open}} & \hyperref[def:bopen]{page~\pageref*{def:bopen}}\\
+$C$ & a constant independent of $n$ and $A$, in a question & \hyperref[sec:open]{Section~\ref*{sec:open}} & \hyperref[def:Copen]{page~\pageref*{def:Copen}}\\
+\end{longtable}}
+
+\end{document}

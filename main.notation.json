@@ -1,0 +1,314 @@
+{
+  "labels": {
+    "def:A": [
+      "1.2",
+      "2",
+      "section*.7"
+    ],
+    "def:Copen": [
+      "6",
+      "8",
+      "section*.31"
+    ],
+    "def:G": [
+      "4",
+      "6",
+      "section*.24"
+    ],
+    "def:H": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "def:K0": [
+      "4",
+      "6",
+      "section*.26"
+    ],
+    "def:Lambda": [
+      "5",
+      "7",
+      "section*.29"
+    ],
+    "def:M": [
+      "3.2",
+      "4",
+      "section*.17"
+    ],
+    "def:Q": [
+      "4",
+      "6",
+      "section*.25"
+    ],
+    "def:R": [
+      "3.2",
+      "5",
+      "section*.23"
+    ],
+    "def:T": [
+      "3.2",
+      "5",
+      "section*.22"
+    ],
+    "def:W": [
+      "2",
+      "3",
+      "section*.13"
+    ],
+    "def:Yk": [
+      "1",
+      "2",
+      "section*.11"
+    ],
+    "def:Z": [
+      "3.2",
+      "4",
+      "section*.19"
+    ],
+    "def:bopen": [
+      "6",
+      "7",
+      "section*.30"
+    ],
+    "def:cn": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "def:eigen": [
+      "3.2",
+      "4",
+      "section*.18"
+    ],
+    "def:ej": [
+      "3.2",
+      "5",
+      "section*.21"
+    ],
+    "def:fk": [
+      "3.1",
+      "3",
+      "section*.15"
+    ],
+    "def:fourier": [
+      "2",
+      "3",
+      "section*.12"
+    ],
+    "def:levels": [
+      "5",
+      "6",
+      "section*.28"
+    ],
+    "def:nu": [
+      "4",
+      "6",
+      "section*.27"
+    ],
+    "def:psi": [
+      "3.1",
+      "4",
+      "section*.16"
+    ],
+    "def:rho": [
+      "1.1",
+      "2",
+      "section*.5"
+    ],
+    "def:sigma": [
+      "1",
+      "2",
+      "section*.9"
+    ],
+    "def:theta": [
+      "3.2",
+      "5",
+      "section*.20"
+    ],
+    "def:uthr": [
+      "1",
+      "2",
+      "section*.8"
+    ],
+    "def:xi": [
+      "3.1",
+      "3",
+      "section*.14"
+    ],
+    "eq:X": [
+      "2.1",
+      "3",
+      "equation.2.1"
+    ],
+    "eq:t": [
+      "2.2",
+      "3",
+      "equation.2.2"
+    ],
+    "lem:pieces": [
+      "2.1",
+      "3",
+      "theorem.2.1"
+    ],
+    "rem:sharp": [
+      "3.3",
+      "5",
+      "theorem.3.3"
+    ],
+    "sec:average": [
+      "3",
+      "3",
+      "section.3"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:levels": [
+      "5",
+      "6",
+      "section.5"
+    ],
+    "sec:open": [
+      "6",
+      "7",
+      "section.6"
+    ],
+    "sec:pieces": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:proofs": [
+      "4",
+      "5",
+      "section.4"
+    ]
+  },
+  "pdf": "ce5f69929026f82c34394b9f97fa7f68e57eeee211dec60bdccf9c6674af6322",
+  "review": {
+    "items": {
+      "70:K^{-1}": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 44
+      },
+      "70:K_0^{-1}": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 45
+      },
+      "70:N^{-1/2}": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 47
+      },
+      "70:P^{-1/2}": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 30
+      },
+      "70:P^{1/2}": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 30
+      },
+      "70:X_{i+j}": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 1
+      },
+      "70:\\EE": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 14
+      },
+      "70:\\PP": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 14
+      },
+      "70:\\RR^2": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 26
+      },
+      "70:\\RR^n": {
+        "reason": "standard notation or a local variable explained where it occurs",
+        "row": 0
+      },
+      "70:\\pi^{-1/2}": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 39
+      },
+      "70:b^2": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 45
+      },
+      "70:e^{-1/2}": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 39
+      },
+      "70:m^d": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 48
+      },
+      "70:m^{-1/2}": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 6
+      },
+      "70:m^{-d}": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 48
+      },
+      "70:n^d": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 47
+      },
+      "70:n^{-1/2}": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 2
+      },
+      "70:p^2": {
+        "reason": "standard notation or a local variable explained where it occurs",
+        "row": 0
+      },
+      "70:s_n^2": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 7
+      },
+      "70:s_{n,d}^2": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 48
+      },
+      "70:target-row-14@def:A": {
+        "reason": "the linked passage is where this quantity first matters",
+        "row": 14
+      },
+      "70:target-row-18@lem:pieces": {
+        "reason": "transpose appears in the identities of this lemma and the adjoint in the later proof",
+        "row": 18
+      },
+      "70:target-row-1@def:H": {
+        "reason": "the linked passage is where this quantity first matters",
+        "row": 1
+      },
+      "70:target-row-22@def:W": {
+        "reason": "the linked passage is where this quantity first matters",
+        "row": 22
+      },
+      "70:target-row-24@eq:X": {
+        "reason": "the linked passage is where this quantity first matters",
+        "row": 24
+      },
+      "70:target-row-39@def:xi": {
+        "reason": "the linked passage is where this quantity first matters",
+        "row": 39
+      },
+      "70:w_0^T": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 21
+      },
+      "70:x^2": {
+        "reason": "power or instance of the quantity listed in this row",
+        "row": 35
+      }
+    },
+    "source": "6c268971f8bac1ac187db76792b2f1ef675d507f1969767b35bab1b8fb6d2cd1",
+    "version": "1.0"
+  },
+  "source": "6c268971f8bac1ac187db76792b2f1ef675d507f1969767b35bab1b8fb6d2cd1",
+  "version": "1.0"
+}
